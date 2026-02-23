@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/pixel/:trackingId", "destination": "/api/pixel" },
+    { "source": "/click/:trackingId", "destination": "/api/click" }
+  ]
+}

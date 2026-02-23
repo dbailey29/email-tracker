@@ -1,0 +1,9 @@
+{
+  "name": "email-tracker",
+  "version": "1.0.0",
+  "description": "Email open and click tracking server for cold email campaigns",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
