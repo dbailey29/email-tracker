@@ -64,7 +64,7 @@ async function createEvent(fields) {
  * Handles: /pixel/recXXXXX or /click/recXXXXX
  */
 function extractTrackingId(url) {
-  const match = url.match(/\/(pixel|click)\/(rec[a-zA-Z0-9]+)/);
+  const match = url.match(/\/(pixel|click|unsubscribe)\/(rec[a-zA-Z0-9]+)/);
   return match ? match[2] : null;
 }
 
