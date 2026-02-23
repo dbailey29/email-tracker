@@ -48,7 +48,7 @@ module.exports = async function handler(req, res) {
       createEvent({
         'Event Summary': `Open — ${now}`,
         Contact: [trackingId],
-        'Event Type': { name: 'Open' },
+        'Event Type': 'Open',
         Timestamp: now,
         'User Agent': userAgent,
         'IP Address': ip,
@@ -65,7 +65,7 @@ module.exports = async function handler(req, res) {
     await updateContact(trackingId, {
       Opens: currentOpens + 1,
       'Last Opened': now,
-      ...(shouldUpgradeStatus && { Status: { name: 'Opened' } }),
+      ...(shouldUpgradeStatus && { Status: 'Opened' }),
     });
   } catch (err) {
     // Log error but don't fail — the pixel must always be returned

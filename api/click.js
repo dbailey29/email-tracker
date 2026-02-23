@@ -35,14 +35,16 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid destination URL' });
   }
 
-  // Log the click event (fire-and-forget, don't block the redirect)
+  // Log the click event BEFORE redirecting (Vercel kills the function after response)
   if (trackingId) {
-    logClick(trackingId, decodedUrl, req).catch((err) => {
+    try {
+      await logClick(trackingId, decodedUrl, req);
+    } catch (err) {
       console.error('Click tracking error:', err.message);
-    });
+    }
   }
 
-  // Redirect immediately — don't wait for Airtable
+  // Redirect after logging is complete
   res.writeHead(302, { Location: decodedUrl });
   res.end();
 };
@@ -57,7 +59,7 @@ async function logClick(trackingId, linkUrl, req) {
     createEvent({
       'Event Summary': `Click — ${linkUrl.substring(0, 80)}`,
       Contact: [trackingId],
-      'Event Type': { name: 'Click' },
+      'Event Type': 'Click',
       Timestamp: now,
       'Link URL': linkUrl,
       'User Agent': userAgent,
@@ -77,6 +79,6 @@ async function logClick(trackingId, linkUrl, req) {
   await updateContact(trackingId, {
     Clicks: currentClicks + 1,
     'Last Clicked': now,
-    ...(shouldUpgradeStatus && { Status: { name: 'Clicked' } }),
+    ...(shouldUpgradeStatus && { Status: 'Clicked' }),
   });
 }

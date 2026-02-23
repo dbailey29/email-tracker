@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /c/Users/Dean/Documents/Development/email-tracker && gh repo create email-tracker --public --source=. --push 2>&1)",
+      "Bash(winget install:*)",
+      "Bash(\"/c/Program Files/GitHub CLI/gh.exe\" --version 2>&1 || \"/c/Program Files \\(x86\\)/GitHub CLI/gh.exe\" --version 2>&1)",
+      "Bash(\"/c/Program Files/GitHub CLI/gh.exe\" auth:*)",
+      "Bash(cd /c/Users/Dean/Documents/Development/email-tracker && \"/c/Program Files/GitHub CLI/gh.exe\" repo create email-tracker --public --source=. --push 2>&1)",
+      "Bash(cd /c/Users/Dean/Documents/Development/email-tracker && git add .env.example && git commit --amend --no-edit 2>&1)",
+      "Bash(cd /c/Users/Dean/Documents/Development/email-tracker && git push -u origin main --force 2>&1)",
+      "Bash(cd /c/Users/Dean/Documents/Development/email-tracker && vercel --prod 2>&1)"
+    ]
+  }
+}
